@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "foodbridge"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FoodBridge Transport Network</title><link rel="stylesheet" href="style.css"></head>
+<body><header><strong>FoodBridge Transport Network</strong><span>NYC · Demo</span></header>
+<main><section class="hero"><h1>Coordinate a pickup</h1><p>Check fictional NYC transport capacity, service coverage and pickup estimates. All organizations and availability are simulated.</p></section>
+<section class="panel"><h2>Check compatibility</h2><form id="check-form"><label>Servings<input name="servings" type="number" min="1" value="40" required></label><label>Pickup borough<select name="pickupArea"><option>Manhattan</option><option>Brooklyn</option><option>Queens</option><option>Bronx</option><option>Staten Island</option></select></label><label>Destination borough<select name="destinationArea"><option>Manhattan</option><option>Brooklyn</option><option>Queens</option><option>Bronx</option><option>Staten Island</option></select></label><button type="submit">Check options</button></form><p id="results" role="status">Enter the request to check eligible options.</p></section>
+<section class="panel"><h2>Transport directory</h2><div id="catalog" class="catalog"></div></section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask FoodBridge Transport Network</h2>
+  <p>Check fictional NYC transport capacity, service coverage and pickup estimates.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. This partner shares public simulated catalog reads only. Do not enter personal data.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+</main><footer>FoodBridge demonstration partner · No real reservations</footer>
+<script type="module" src="page.js"></script><script type="module" src="site.js"></script></body></html>

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "foodbridge_ngo",
+  "front_man": "foodbridge_ngo_agent",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

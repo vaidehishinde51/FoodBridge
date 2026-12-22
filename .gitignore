@@ -1,0 +1,26 @@
+node_modules/
+
+# External framework repository
+agentic-web/
+
+# Generated deployment copies
+foodbridge-deploy/
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+*.log
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Wrangler local files
+.wrangler/
+
+# Development archives and intermediate instructions
+*.zip
+STEP*-README.md

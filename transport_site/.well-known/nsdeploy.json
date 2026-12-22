@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "foodbridge_transport",
+      "front_man": "foodbridge_transport_agent",
+      "aliases": [
+        "foodbridge_transport",
+        "foodbridge_transport_agent"
+      ],
+      "url": "foodbridge_transport"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

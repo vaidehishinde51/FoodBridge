@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge | Surplus Food Redistribution</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a class="logo" href="#">FoodBridge<span>.</span></a>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#donate">Donate Food</a>
+            <a href="#donations">Donations</a>
+            <a href="#assistant">Assistant</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="tag">AGENTIC FOOD REDISTRIBUTION</span>
+            <h1>Less food waste.<br>More meals shared.</h1>
+            <p>Connecting food donors, community organizations
+               and transport providers through intelligent agents.</p>
+            <a class="button" href="#donate">Register a donation</a>
+        </section>
+
+        <section id="dashboard">
+            <h2>Donation overview</h2>
+
+            <div class="stats">
+                <article>
+                    <p>Total donations</p>
+                    <h3 id="totalDonations">0</h3>
+                </article>
+
+                <article>
+                    <p>Servings offered</p>
+                    <h3 id="mealsOffered">0</h3>
+                </article>
+
+                <article>
+                    <p>Simulated delivered servings</p>
+                    <h3 id="mealsRedistributed">0</h3>
+                </article>
+            </div>
+            <section class="panel impact-panel" aria-label="Simulated impact dashboard">
+                <h2>Simulation progress</h2>
+                <p class="muted">Browser-local demo only. No actual deliveries or reservations are recorded.</p>
+                <div class="impact-metrics">
+                    <article><span>Proposed</span><strong id="proposedCount">0</strong></article>
+                    <article><span>Confirmed</span><strong id="confirmedCount">0</strong></article>
+                    <article><span>In transit</span><strong id="inTransitCount">0</strong></article>
+                    <article><span>Completed</span><strong id="completedCount">0</strong></article>
+                    <article><span>Cancelled</span><strong id="cancelledCount">0</strong></article>
+                </div>
+                <label for="impactProgress">Share of registered servings marked delivered: <span id="impactPercent">0%</span></label>
+                <progress id="impactProgress" max="100" value="0"></progress>
+            </section>
+        </section>
+
+        <div class="workspace">
+
+            <section id="donate" class="panel">
+                <h2>Register surplus food</h2>
+
+                <form id="donationForm">
+                    <label for="donorName">Organization name</label>
+                    <input id="donorName" type="text"
+                           placeholder="e.g. Hudson Green Kitchen" required>
+
+                    <label for="foodType">Food type</label>
+                    <select id="foodType" required>
+                        <option value="">Select food type</option>
+                        <option>Prepared meals</option>
+                        <option>Bakery products</option>
+                        <option>Fruits and vegetables</option>
+                        <option>Packaged food</option>
+                    </select>
+
+                    <label for="servings">Number of servings</label>
+                    <input id="servings" type="number"
+                           min="1" required>
+
+                    <label for="area">Pickup area</label>
+                    <select id="area" required>
+                        <option value="">Select pickup borough</option>
+                        <option>Manhattan</option>
+                        <option>Brooklyn</option>
+                        <option>Queens</option>
+                        <option>Bronx</option>
+                        <option>Staten Island</option>
+                    </select>
+
+                    <label for="pickupBy">Pickup deadline (device local time)</label>
+                    <input id="pickupBy" type="datetime-local" required>
+
+                    <label for="handlingNote">Handling and storage details</label>
+                    <textarea id="handlingNote" rows="3"
+                              placeholder="Packaging, storage and allergen details"
+                              required></textarea>
+
+                    <button type="submit">Register donation</button>
+                </form>
+            </section>
+
+            <section id="donations" class="panel">
+                <h2>Donation activity</h2>
+                <div id="donationList">
+                    <p class="muted">No donations registered yet.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <section class="panel agent-panel">
+            <h2>FoodBridge Agent Network</h2>
+            <p id="partnerSummary" class="muted">
+                Loading partner network...
+            </p>
+            <div class="agents">
+                <article>Coordinator Agent</article>
+                <article>NGO Agent</article>
+                <article>Transport Agent</article>
+            </div>
+            <p class="muted">
+                Ask the assistant to check a partner website. It will request your permission before contacting it.
+            </p>
+            <p><a href="http://localhost:8081/">Recipient network ↗</a> · <a href="http://[::1]:8082/">Transport network ↗</a></p>
+        </section>
+<section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask FoodBridge</h2>
+  <p>Ask about your registered donations, recipient capacity, transportation or a proposed match.</p>
+  <p class="assistant-note">Demo only. Messages and the page data read by tools are sent to your chosen AI provider. Do not enter private information. Saving a proposal or changing a simulation status requires your confirmation. No real pickup, booking, food safety check or delivery takes place.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+    </main>
+
+    <footer>
+        FoodBridge · Hackathon demonstration using fictional organizations
+    </footer>
+
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+</body>
+</html>

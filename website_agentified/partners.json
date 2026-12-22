@@ -1,0 +1,131 @@
+
+{
+    "city": "New York City",
+    "demoMode": true,
+
+    "donors": [
+        {
+            "id": "DON001",
+            "name": "Hudson Green Kitchen",
+            "type": "Restaurant",
+            "borough": "Manhattan"
+        },
+        {
+            "id": "DON002",
+            "name": "Brooklyn Morning Bakery",
+            "type": "Bakery",
+            "borough": "Brooklyn"
+        },
+        {
+            "id": "DON003",
+            "name": "Queens Harvest Market",
+            "type": "Grocery Store",
+            "borough": "Queens"
+        }
+    ],
+
+    "ngos": [
+        {
+            "id": "NGO001",
+            "name": "Harbor Community Kitchen",
+            "borough": "Manhattan",
+            "capacity": 60,
+            "acceptedFoodTypes": [
+                "Prepared meals",
+                "Packaged food"
+            ],
+            "pickupAreas": ["Manhattan", "Bronx"],
+            "available": true
+        },
+        {
+            "id": "NGO002",
+            "name": "Bridge Borough Food Collective",
+            "borough": "Brooklyn",
+            "capacity": 120,
+            "acceptedFoodTypes": [
+                "Prepared meals",
+                "Bakery products",
+                "Packaged food"
+            ],
+            "pickupAreas": ["Brooklyn", "Queens", "Manhattan"],
+            "available": true
+        },
+        {
+            "id": "NGO003",
+            "name": "Queens Community Pantry",
+            "borough": "Queens",
+            "capacity": 80,
+            "acceptedFoodTypes": [
+                "Fruits and vegetables",
+                "Bakery products",
+                "Packaged food"
+            ],
+            "pickupAreas": ["Queens", "Brooklyn"],
+            "available": true
+        },
+        {
+            "id": "NGO004",
+            "name": "North Borough Meals Network",
+            "borough": "Bronx",
+            "capacity": 30,
+            "acceptedFoodTypes": [
+                "Prepared meals",
+                "Packaged food"
+            ],
+            "pickupAreas": ["Bronx", "Manhattan"],
+            "available": true
+        },
+        {
+            "id": "NGO005",
+            "name": "Island Community Food Network",
+            "borough": "Staten Island",
+            "capacity": 70,
+            "acceptedFoodTypes": [
+                "Prepared meals",
+                "Fruits and vegetables",
+                "Packaged food"
+            ],
+            "pickupAreas": ["Staten Island"],
+            "available": true
+        }
+    ],
+
+    "transportProviders": [
+        {
+            "id": "TR001",
+            "name": "MetroMeal Runners",
+            "vehicleType": "Van",
+            "maxServings": 100,
+            "serviceAreas": ["Manhattan", "Bronx"],
+            "pickupEtaMinutes": 25,
+            "available": true
+        },
+        {
+            "id": "TR002",
+            "name": "Borough Cargo Volunteers",
+            "vehicleType": "Cargo Van",
+            "maxServings": 150,
+            "serviceAreas": ["Brooklyn", "Queens", "Manhattan"],
+            "pickupEtaMinutes": 40,
+            "available": true
+        },
+        {
+            "id": "TR003",
+            "name": "GreenRoute Riders",
+            "vehicleType": "Cargo Bike",
+            "maxServings": 25,
+            "serviceAreas": ["Manhattan", "Brooklyn"],
+            "pickupEtaMinutes": 15,
+            "available": true
+        },
+        {
+            "id": "TR004",
+            "name": "Island Volunteer Transit",
+            "vehicleType": "Van",
+            "maxServings": 90,
+            "serviceAreas": ["Staten Island"],
+            "pickupEtaMinutes": 30,
+            "available": true
+        }
+    ]
+}

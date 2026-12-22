@@ -1,0 +1,91 @@
+{
+  "brand": "FoodBridge Assistant",
+  "networks": [
+    {
+      "name": "foodbridge",
+      "front_man": "foodbridge_coordinator",
+      "hocon": "./foodbridge.network.json",
+      "description": "Find suitable fictional New York City recipients and transport for registered surplus food donations.",
+      "tags": [
+        "agentified-website",
+        "food-redistribution"
+      ],
+      "sample_queries": [
+        "List my registered donations.",
+        "Which NGOs accept prepared meals in Manhattan?",
+        "Find the best match for my latest donation.",
+        "Save the proposed match to my donation card.",
+        "Can you book a real food pickup?",
+        "Ask the NGO partner about 40 prepared meals in Manhattan.",
+        "Ask the transport partner about 40 servings from Manhattan to Manhattan.",
+        "Verify my latest match with both partner websites.",
+        "Confirm my latest proposed match as a demo plan.",
+        "Show the simulated impact dashboard."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8082"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Read-only demo partner sites may be contacted after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "foodbridge",
+    "front_man": "foodbridge_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#174c35"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "foodbridge",
+        "front_man": "foodbridge_coordinator",
+        "aliases": [
+          "foodbridge",
+          "foodbridge_coordinator"
+        ],
+        "url": "foodbridge"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_donations",
+      "get_ngos",
+      "get_transport_providers",
+      "find_best_match",
+      "save_match_proposal",
+      "get_impact",
+      "advance_demo_status"
+    ]
+  }
+}
