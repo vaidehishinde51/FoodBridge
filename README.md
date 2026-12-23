@@ -54,10 +54,14 @@ Run automated tests:
 node --test website_agentified/tests/foodbridge.test.mjs partner-tests.mjs
 ```
 
-Results:
-- 17/17 automated tests passed
-- 3/3 public scripted conformance checks passed
-- Live end-to-end AI testing pending due to API rate limits
+## Testing Results
+
+- 17/17 automated tests passed.
+- 3/3 public scripted conformance checks passed.
+- 9/9 live end-to-end LLM tests passed.
+- Verified cross-website agent communication.
+- Verified human consent and confirmation workflows.
+- Verified simulated donation lifecycle and impact reporting.
 
 ## Limitations
 
